@@ -1,20 +1,27 @@
 package vn.rikkei.cinemabox.booking;
 
-
-
+import com.fasterxml.jackson.annotation.JsonFormat;
 import java.time.LocalDateTime;
 
-public class BookingDetailResponse {
+/** DTO chi tiết một vé: đúng 7 trường. */
+public record BookingDetailResponse(
+        Long id,
+        String customerName,
+        String movieTitle,
+        @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        LocalDateTime startTime,
+        Integer quantity,
+        Long totalAmount,
+        String status) {
 
-    private Long id;
-    private String customer;
-
-
-    private LocalDateTime showtime;
-
-    private Integer quantity;
-    private Long totalAmount;
-
-    private String status;
-    private LocalDateTime createdAt;
+    public static BookingDetailResponse from(Booking b) {
+        return new BookingDetailResponse(
+                b.getId(),
+                b.getCustomer().getFullName(),
+                b.getShowtime().getMovie().getTitle(),
+                b.getShowtime().getStartTime(),
+                b.getQuantity(),
+                b.getTotalAmount(),
+                b.getStatus());
+    }
 }
